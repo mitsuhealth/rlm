@@ -255,6 +255,8 @@ class DockerREPL(NonIsolatedEnv):
                 "--rm",
                 "-v",
                 f"{self.temp_dir}:/workspace",
+                "--network",
+                os.environ.get("RLM_DOCKER_NETWORK", "bridge"),
                 "--add-host",
                 "host.docker.internal:host-gateway",
                 self.image,
